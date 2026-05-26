@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Trải nghiệm | Nguyễn Trọng Văn</title>
+    <link rel="shortcut icon"
+        href="nv2.png"
+        type="image/png">
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #06121f;
+            --bg2: #0d2235;
+            --primary: #00c6ff;
+            --secondary: #0072ff;
+            --text: #d1d5db;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.08);
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                linear-gradient(135deg,
+                    #06121f,
+                    #081b29,
+                    #0d2235);
+
+            color: white;
+
+            overflow-x: hidden;
+
+            min-height: 100vh;
+        }
+
+        /* ===== SCROLLBAR ===== */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background:
+                linear-gradient(to bottom,
+                    var(--primary),
+                    var(--secondary));
+
+            border-radius: 20px;
+        }
+
+        /* ===== BACKGROUND EFFECT ===== */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+
+            width: 500px;
+            height: 500px;
+
+            background: #00c6ff;
+
+            filter: blur(180px);
+
+            top: -220px;
+            left: -180px;
+
+            opacity: 0.15;
+
+            z-index: -1;
+
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: "";
+
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            background: #6a5cff;
+
+            filter: blur(180px);
+
+            bottom: -220px;
+            right: -180px;
+
+            opacity: 0.15;
+
+            z-index: -1;
+
+            animation: float2 10s ease-in-out infinite;
+        }
+
+        /* ===== MOBILE BUTTON ===== */
+
+        .menu-toggle {
+            display: none;
+
+            position: fixed;
+
+            top: 20px;
+            left: 20px;
+
+            width: 52px;
+            height: 52px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(to right,
+                    var(--primary),
+                    var(--secondary));
+
+            color: white;
+
+            font-size: 22px;
+
+            z-index: 1200;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 20px rgba(0, 198, 255, 0.4);
+        }
+
+        /* ===== SIDEBAR ===== */
+
+        .sidebar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 285px;
+            height: 100vh;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(18px);
+
+            border-right:
+                1px solid var(--border);
+
+            padding: 30px 20px;
+
+            z-index: 1000;
+
+            overflow-y: auto;
+
+            transition: 0.4s;
+        }
+
+        /* ===== LOGO + KIỂU CHỮ ===== */
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:45px;
+}
+
+/* KHUNG LOGO */
+
+.logo-frame{
+
+    width:135px;
+    height:175px;
+
+    margin:auto;
+
+    padding:5px;
+
+    border-radius:42px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #00d9ff,
+            #0066ff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,198,255,0.7),
+        0 0 50px rgba(0,102,255,0.35);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.5s;
+}
+
+/* HIỆU ỨNG PHÁT SÁNG */
+
+.logo-frame::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-4px;
+
+    border-radius:45px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,217,255,0.55),
+            rgba(0,102,255,0.2)
+        );
+
+    filter:blur(15px);
+
+    z-index:-1;
+}
+
+/* HOVER */
+
+.logo-frame:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.04);
+
+    box-shadow:
+        0 0 35px rgba(0,198,255,0.9),
+        0 0 60px rgba(0,102,255,0.45);
+}
+
+/* ẢNH */
+
+.logo-frame img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:38px;
+
+    display:block;
+}
+
+/* KIỂU CHỮ */
+
+.logo h2{
+
+    margin-top:20px;
+
+    font-size:21px;
+
+    line-height:1.05;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    text-transform:capitalize;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00d9ff,
+            #4da6ff
+        );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 15px rgba(0,198,255,0.45);
+
+    transition:0.4s;
+}
+
+/* HOVER CHỮ */
+
+.logo:hover h2{
+
+    letter-spacing:2px;
+
+    transform:scale(1.03);
+}
+
+        /* ===== MENU ===== */
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin-bottom: 15px;
+        }
+
+        .menu li a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px 18px;
+
+            border-radius: 18px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            transition: 0.4s;
+
+            background:
+                rgba(255, 255, 255, 0.04);
+        }
+
+        .menu li a:hover,
+        .menu .active a {
+
+            background:
+                linear-gradient(to right,
+                    var(--primary),
+                    var(--secondary));
+
+            transform: translateX(5px);
+
+            box-shadow:
+                0 0 20px rgba(0, 198, 255, 0.35);
+        }
+
+        .menu li a i {
+            width: 24px;
+
+            text-align: center;
+        }
+
+        /* ===== MAIN ===== */
+
+        .main {
+            margin-left: 305px;
+
+            padding: 45px 35px;
+        }
+
+        /* ===== BOX ===== */
+
+        .box {
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(15px);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 30px;
+
+            padding: 50px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.3);
+
+            animation: fadeIn 1s ease;
+        }
+
+        /* ===== TITLE ===== */
+
+        .title {
+            text-align: center;
+
+            margin-bottom: 50px;
+        }
+
+        .title h1 {
+            font-size: 52px;
+
+            font-weight: 800;
+
+            margin-bottom: 18px;
+
+            background:
+                linear-gradient(to right,
+                    var(--primary),
+                    #6a5cff);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title p {
+            color: var(--text);
+
+            font-size: 17px;
+
+            line-height: 1.9;
+
+            max-width: 760px;
+
+            margin: auto;
+        }
+
+        /* ===== GRID ===== */
+
+        .exp-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 28px;
+        }
+
+        /* ===== CARD ===== */
+
+        .exp-card {
+            position: relative;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 28px;
+
+            padding: 35px 28px;
+
+            overflow: hidden;
+
+            transition: 0.4s;
+        }
+
+        .exp-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.08),
+                    transparent);
+
+            transition: 0.8s;
+        }
+
+        .exp-card:hover::before {
+            left: 100%;
+        }
+
+        .exp-card:hover {
+            transform:
+                translateY(-10px) scale(1.03);
+
+            box-shadow:
+                0 0 30px rgba(0, 198, 255, 0.25);
+        }
+
+        .exp-icon {
+            width: 82px;
+            height: 82px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 22px;
+
+            font-size: 38px;
+
+            margin-bottom: 24px;
+
+            background:
+                linear-gradient(to right,
+                    rgba(0, 198, 255, 0.2),
+                    rgba(0, 114, 255, 0.1));
+
+            color: var(--primary);
+        }
+
+        .exp-card h3 {
+            font-size: 26px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+        .exp-card p {
+            color: var(--text);
+
+            line-height: 1.8;
+
+            font-size: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        /* ===== SKILL INFO ===== */
+
+        .skill-info {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 10px;
+        }
+
+        .skill-info span {
+            font-size: 14px;
+
+            color: #cbd5e1;
+        }
+
+        .skill-percent {
+            color: var(--primary);
+
+            font-weight: 600;
+        }
+
+        /* ===== PROGRESS ===== */
+
+        .progress {
+            height: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(to right,
+                    var(--primary),
+                    var(--secondary));
+
+            animation: load 2s ease;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            margin-top: 35px;
+
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            color: #d1d5db;
+        }
+
+        /* ===== ANIMATION ===== */
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes load {
+
+            from {
+                width: 0;
+            }
+        }
+
+        @keyframes float1 {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(40px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float2 {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-40px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== MOBILE ===== */
+
+        @media(max-width:768px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                left: -300px;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding: 90px 18px 25px;
+            }
+
+            .box {
+                padding: 30px 22px;
+            }
+
+            .title h1 {
+                font-size: 36px;
+            }
+
+            .title p {
+                font-size: 15px;
+            }
+
+            .exp-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MOBILE BUTTON -->
+
+    <button class="menu-toggle"
+        onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar"
+        id="sidebar">
+
+    <div class="logo">
+
+    <div class="logo-frame">
+
+        <img src="https://drive.google.com/thumbnail?id=1FQvGXz-8kCm1J3DzemUMc0SjhGDi5caE&sz=w1000">
+
+    </div>
+
+        <h2>
+            Nguyễn Trọng Văn
+        </h2>
+
+    </div>
+
+        <!-- MENU -->
+
+        <ul class="menu">
+
+            <li>
+                <a href="index.html">
+                    🏠 Giới thiệu
+                </a>
+            </li>
+             <li>
+                <a href="baitap.html">
+                    💻  Bài tập
+                </a>
+            </li>
+
+
+            <li class="active">
+                <a href="trainghiem.html">
+                    🎮 Trải nghiệm
+                </a>
+            </li>
+
+            <li>
+                <a href="kinhnghiem.html">
+                    💼  Kinh nghiệm
+                </a>
+            </li>
+            
+
+            <li>
+                <a href="kynang.html">
+                    🚀 Kỹ năng
+                </a>
+            </li>
+
+            <li>
+                <a href="sothich.html">
+                    ❤️ Sở thích
+                </a>
+            </li>
+            <li>
+                    <a href="nghenhac.html">
+                    🎧 Nghe nhạc
+                </a>
+            </li>
+            <li>
+                <a href="hoatdong.html">
+                    🎵 Hoạt động
+                </a>
+            </li>
+
+            <li>
+                <a href="lienhe.html">
+                    📞 Liên hệ
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <section class="box">
+
+            <!-- TITLE -->
+
+            <div class="title">
+
+                <h1>
+                    🎮 Trải nghiệm của tôi
+                </h1>
+
+                <p>
+                    Những công nghệ và kỹ năng tôi đã trải nghiệm
+                    trong quá trình học tập và phát triển website hiện đại,
+                    responsive và tối ưu trải nghiệm người dùng.
+                </p>
+
+            </div>
+
+            <!-- EXPERIENCE GRID -->
+
+            <div class="exp-grid">
+
+                <!-- HTML -->
+
+                <div class="exp-card">
+
+                    <div class="exp-icon">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+
+                    <h3>HTML5</h3>
+
+                    <p>
+                        Xây dựng cấu trúc website semantic,
+                        tối ưu SEO và bố cục giao diện chuyên nghiệp.
+                    </p>
+
+                    <div class="skill-info">
+                        <span>Trình độ</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:90%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CSS -->
+
+                <div class="exp-card">
+
+                    <div class="exp-icon">
+                        <i class="fa-brands fa-css3-alt"></i>
+                    </div>
+
+                    <h3>CSS3</h3>
+
+                    <p>
+                        Thiết kế giao diện hiện đại với animation,
+                        glassmorphism và hiệu ứng mượt mà.
+                    </p>
+
+                    <div class="skill-info">
+                        <span>Trình độ</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:85%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BOOTSTRAP -->
+
+                <div class="exp-card">
+
+                    <div class="exp-icon">
+                        <i class="fa-brands fa-bootstrap"></i>
+                    </div>
+
+                    <h3>Bootstrap</h3>
+
+                    <p>
+                        Thiết kế layout responsive nhanh chóng,
+                        tối ưu giao diện trên mọi thiết bị.
+                    </p>
+
+                    <div class="skill-info">
+                        <span>Trình độ</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:80%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RESPONSIVE -->
+
+                <div class="exp-card">
+
+                    <div class="exp-icon">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+
+                    <h3>Responsive</h3>
+
+                    <p>
+                        Tối ưu trải nghiệm hiển thị trên
+                        điện thoại, tablet và desktop.
+                    </p>
+
+                    <div class="skill-info">
+                        <span>Trình độ</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:88%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- JAVASCRIPT -->
+
+                <div class="exp-card">
+
+                    <div class="exp-icon">
+                        <i class="fa-brands fa-js"></i>
+                    </div>
+
+                    <h3>JavaScript</h3>
+
+                    <p>
+                        Xử lý tương tác website,
+                        hiệu ứng động và thao tác DOM.
+                    </p>
+
+                    <div class="skill-info">
+                        <span>Trình độ</span>
+                        <span class="skill-percent">72%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:72%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- UI UX -->
+
+                <div class="exp-card">
+
+                    <div class="exp-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+
+                    <h3>UI / UX</h3>
+
+                    <p>
+                        Thiết kế giao diện đẹp mắt,
+                        hiện đại và thân thiện người dùng.
+                    </p>
+
+                    <div class="skill-info">
+                        <span>Trình độ</span>
+                        <span class="skill-percent">75%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:75%;">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 - Portfolio của Nguyễn Trọng Văn |
+            DA25TTD with ❤️
+
+        </footer>
+
+    </main>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+
+            document
+                .getElementById("sidebar")
+                .classList
+                .toggle("show");
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>Nghe nhạc | Nguyễn Trọng Văn</title>
+    <link rel="shortcut icon"
+        href="nv2.png"
+        type="image/png">
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #06121f,
+                    #081b29,
+                    #0d2235
+                );
+
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* ===== BACKGROUND ===== */
+
+        body::before{
+            content:"";
+            position:fixed;
+
+            width:500px;
+            height:500px;
+
+            background:#00c6ff;
+
+            filter:blur(180px);
+
+            top:-200px;
+            left:-200px;
+
+            opacity:0.15;
+            z-index:-1;
+        }
+
+        body::after{
+            content:"";
+            position:fixed;
+
+            width:450px;
+            height:450px;
+
+            background:#6a5cff;
+
+            filter:blur(180px);
+
+            bottom:-200px;
+            right:-200px;
+
+            opacity:0.15;
+            z-index:-1;
+        }
+
+        /* ===== SCROLLBAR ===== */
+
+        ::-webkit-scrollbar{
+            width:8px;
+        }
+
+        ::-webkit-scrollbar-thumb{
+            background:#00c6ff;
+            border-radius:20px;
+        }
+
+        /* ===== MOBILE BUTTON ===== */
+
+        .menu-toggle{
+            display:none;
+
+            position:fixed;
+
+            top:20px;
+            left:20px;
+
+            width:50px;
+            height:50px;
+
+            border:none;
+
+            border-radius:15px;
+
+            background:
+                linear-gradient(
+                    to right,
+                    #00c6ff,
+                    #0072ff
+                );
+
+            color:white;
+
+            font-size:22px;
+
+            z-index:1200;
+
+            cursor:pointer;
+        }
+
+        /* ===== SIDEBAR ===== */
+
+        .sidebar{
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:270px;
+            height:100vh;
+
+            padding:30px 18px;
+
+            background:
+                rgba(255,255,255,0.05);
+
+            backdrop-filter:blur(18px);
+
+            border-right:
+                1px solid rgba(255,255,255,0.08);
+
+            overflow-y:auto;
+
+            z-index:1000;
+
+            transition:0.4s;
+        }
+
+        /* ===== LOGO ===== */
+
+        .logo{
+            text-align:center;
+            margin-bottom:45px;
+        }
+
+        .logo-frame{
+
+            width:135px;
+            height:175px;
+
+            margin:auto;
+
+            padding:5px;
+
+            border-radius:42px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #00d9ff,
+                    #0066ff
+                );
+
+            box-shadow:
+                0 0 25px rgba(0,198,255,0.7),
+                0 0 50px rgba(0,102,255,0.35);
+
+            overflow:hidden;
+
+            transition:0.5s;
+        }
+
+        .logo-frame:hover{
+            transform:
+                translateY(-6px)
+                scale(1.04);
+        }
+
+        .logo-frame img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            border-radius:38px;
+        }
+
+        .logo h2{
+            margin-top:20px;
+
+            font-size:21px;
+
+            font-weight:800;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00d9ff,
+                    #4da6ff
+                );
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        /* ===== MENU ===== */
+
+        .menu{
+            list-style:none;
+        }
+
+        .menu li{
+            margin-bottom:14px;
+        }
+
+        .menu li a{
+            display:flex;
+            align-items:center;
+
+            gap:12px;
+
+            padding:15px 18px;
+
+            border-radius:18px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            text-decoration:none;
+
+            color:white;
+
+            font-size:17px;
+
+            transition:0.4s;
+        }
+
+        .menu li a:hover{
+            transform:translateX(5px);
+
+            background:
+                linear-gradient(
+                    to right,
+                    rgba(0,198,255,0.2),
+                    rgba(0,114,255,0.1)
+                );
+
+            color:#00c6ff;
+        }
+
+        .menu .active a{
+            background:
+                linear-gradient(
+                    to right,
+                    #00c6ff,
+                    #0072ff
+                );
+
+            box-shadow:
+                0 0 20px rgba(0,198,255,0.4);
+        }
+
+        /* ===== MAIN ===== */
+
+        .main{
+            margin-left:290px;
+            padding:45px 35px;
+        }
+
+        /* ===== BOX ===== */
+
+        .box{
+            background:
+                rgba(255,255,255,0.05);
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(15px);
+
+            border-radius:30px;
+
+            padding:45px;
+
+            margin-bottom:35px;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.25);
+        }
+
+        /* ===== TITLE ===== */
+
+        .title{
+            text-align:center;
+        }
+
+        .title h1{
+            font-size:55px;
+            font-weight:800;
+
+            color:#00c6ff;
+
+            margin-bottom:20px;
+        }
+
+        .title p{
+            color:#d1d5db;
+            font-size:17px;
+            line-height:1.8;
+        }
+
+        /* ===== MUSIC CARD ===== */
+
+        .music-card{
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            border-radius:25px;
+
+            overflow:hidden;
+
+            transition:0.4s;
+
+            height:100%;
+        }
+
+        .music-card:hover{
+            transform:translateY(-8px);
+
+            box-shadow:
+                0 0 25px rgba(0,198,255,0.3);
+        }
+
+        .music-card img{
+            width:100%;
+            height:230px;
+            object-fit:cover;
+        }
+
+        .music-content{
+            padding:25px;
+        }
+
+        .music-content h3{
+            color:#00c6ff;
+            font-size:28px;
+            margin-bottom:15px;
+        }
+
+        .music-content p{
+            color:#d1d5db;
+            line-height:1.8;
+        }
+
+        /* ===== BUTTON ===== */
+
+        .btn-music{
+            display:inline-block;
+
+            margin-top:20px;
+
+            padding:14px 28px;
+
+            border-radius:35px;
+
+            text-decoration:none;
+
+            color:white;
+
+            font-weight:600;
+
+            background:
+                linear-gradient(
+                    to right,
+                    #00c6ff,
+                    #0072ff
+                );
+
+            transition:0.4s;
+        }
+
+        .btn-music:hover{
+            text-decoration:none;
+            color:white;
+
+            transform:scale(1.05);
+
+            box-shadow:
+                0 0 25px rgba(0,198,255,0.5);
+        }
+
+        /* ===== VIDEO ===== */
+
+        video{
+            width:100%;
+            border-radius:25px;
+            margin-top:20px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer{
+            text-align:center;
+
+            padding:25px;
+
+            border-radius:25px;
+
+            background:
+                rgba(255,255,255,0.05);
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            color:#d1d5db;
+        }
+
+        /* ===== MOBILE ===== */
+
+        @media(max-width:768px){
+
+            .menu-toggle{
+                display:block;
+            }
+
+            .sidebar{
+                left:-280px;
+            }
+
+            .sidebar.show{
+                left:0;
+            }
+
+            .main{
+                margin-left:0;
+                padding:90px 18px 25px;
+            }
+
+            .box{
+                padding:28px;
+            }
+
+            .title h1{
+                font-size:38px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MOBILE BUTTON -->
+
+    <button class="menu-toggle"
+        onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar"
+        id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-frame">
+
+                <img src="https://drive.google.com/thumbnail?id=1FQvGXz-8kCm1J3DzemUMc0SjhGDi5caE&sz=w1000"
+                    alt="Logo">
+
+            </div>
+
+            <h2>
+                Nguyễn Trọng Văn
+            </h2>
+
+        </div>
+
+        <ul class="menu">
+
+    <li>
+        <a href="index.html">
+            🏠 Giới thiệu
+        </a>
+    </li>
+
+            <li>
+                <a href="baitap.html">
+                    💻 Bài Tập
+                </a>
+            </li>
+
+             <li>
+                <a href="kinhnghiem.html">
+                    💼  Kinh nghiệm
+                </a>
+            </li>
+
+    <li>
+        <a href="kinhnghiem.html">
+            💻 Kinh nghiệm
+        </a>
+    </li>
+
+    <li>
+        <a href="kynang.html">
+            🚀 Kỹ năng
+        </a>
+    </li>
+
+    <li class="active">
+        <a href="nghenhac.html">
+            🎧 Nghe nhạc
+        </a>
+    </li>
+
+    <li>
+        <a href="sothich.html">
+            ❤️ Sở thích
+        </a>
+    </li>
+
+    <li>
+        <a href="hoatdong.html">
+            🎵 Hoạt động
+        </a>
+    </li>
+
+    <li>
+        <a href="lienhe.html">
+            📞 Liên hệ
+        </a>
+    </li>
+
+</ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TITLE -->
+
+        <div class="box title">
+
+            <h1>
+                🎵 Trang Web Nghe Nhạc
+            </h1>
+
+            <p>
+
+                Đây là trang web nghe nhạc yêu thích của tôi.
+                Tôi thường nghe nhạc để thư giãn,
+                học tập và tăng cảm hứng khi lập trình website.
+
+            </p>
+
+        </div>
+
+        <!-- MUSIC SECTION -->
+
+        <div class="box">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="music-card">
+
+                        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop">
+
+                        <div class="music-content">
+
+                            <h3>
+                                🎧 Spotify
+                            </h3>
+
+                            <p>
+
+                                Spotify là nền tảng nghe nhạc phổ biến
+                                với hàng triệu bài hát chất lượng cao.
+
+                            </p>
+
+                            <a href="https://open.spotify.com/"
+                                target="_blank"
+                                class="btn-music">
+
+                                🔗 Mở Spotify
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="music-card">
+
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop">
+
+                        <div class="music-content">
+
+                            <h3>
+                                ▶ YouTube Music
+                            </h3>
+
+                            <p>
+
+                                Nghe nhạc online miễn phí
+                                với nhiều bài hát nổi tiếng.
+
+                            </p>
+
+                            <a href="https://music.youtube.com/"
+                                target="_blank"
+                                class="btn-music">
+
+                                🔗 Mở YouTube Music
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MUSIC PLAYER -->
+
+        <div class="box">
+
+            <h2 style="
+                color:#00c6ff;
+                margin-bottom:20px;
+                text-align:center;
+                font-weight:700;
+            ">
+
+                🎶 Nghe nhạc trực tiếp
+
+            </h2>
+
+            <video controls>
+
+                <source src="music-1.mp4"
+                    type="video/mp4">
+
+            </video>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 - Nguyễn Trọng Văn | Music Website ❤️
+
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function toggleMenu(){
+
+            document
+                .getElementById("sidebar")
+                .classList
+                .toggle("show");
+        }
+
+    </script>
+
+</body>
+
+</html>

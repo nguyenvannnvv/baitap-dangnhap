@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Quên mật khẩu</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #d9d9d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 450px;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header h2 {
+            font-size: 24px;
+        }
+
+        .form {
+            padding: 20px;
+        }
+
+        .form p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .input-box {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .icon {
+            width: 45px;
+            background: #eee;
+            border: 1px solid #ccc;
+            border-left: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #0d6efd;
+            color: white;
+            font-size: 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .back {
+            text-align: center;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #0d6efd;
+            font-size: 15px;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h2>Quên mật khẩu</h2>
+        </div>
+
+        <div class="form">
+
+            <p>
+                Nhập Email của bạn để nhận liên kết đặt lại mật khẩu.
+            </p>
+
+            <div class="input-box">
+
+                <input type="email"
+                    id="email"
+                    placeholder="Nhập Email">
+
+                <div class="icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+            </div>
+
+            <button class="btn"
+                onclick="forgotPassword()">
+                Gửi yêu cầu
+            </button>
+
+            <div class="back">
+                <a href="dangnhap.html">
+                    ← Quay lại đăng nhập
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function forgotPassword() {
+
+            let email =
+                document.getElementById("email").value;
+
+            if (email === "") {
+
+                alert("Vui lòng nhập Email!");
+
+            } else {
+
+                alert(
+                    "Liên kết đặt lại mật khẩu đã được gửi tới: "
+                    + email
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

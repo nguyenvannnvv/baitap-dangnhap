@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Đăng nhập</title>
+
+  <style>
+    body{
+      background:#ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-box{
+      width:320px;
+      margin:20px auto;
+      background:#d9d9d9;
+      border:15px solid green;
+      padding:20px;
+    }
+
+    h1{
+      margin-bottom:25px;
+      font-size:40px;
+      font-weight:bold;
+    }
+
+    input[type="text"],
+    input[type="password"]{
+      width:100%;
+      padding:12px;
+      margin-bottom:10px;
+      border:none;
+      border-bottom:3px solid red;
+      outline:none;
+      font-size:16px;
+    }
+
+    .radio-group,
+    .checkbox-group{
+      margin:10px 0;
+      font-size:22px;
+    }
+
+    button{
+      margin-top:20px;
+      background:#12b886;
+      color:white;
+      border:none;
+      padding:15px 35px;
+      font-size:22px;
+      cursor:pointer;
+      box-shadow:2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    button:hover{
+      background:#0ca678;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+
+    <h1>Đăng nhập</h1>
+
+    <input type="text" placeholder="">
+    <label>Tên đăng nhập</label>
+
+    <input type="password" placeholder="">
+    <label>Mật khẩu</label>
+
+    <div class="radio-group">
+      <input type="radio" name="gender" checked> Nam <br>
+      <input type="radio" name="gender"> Nữ
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox"> Lưu giá trị đăng nhập
+    </div>
+
+    <button>Đăng nhập</button>
+
+  </div>
+<!-- Nút quay về phía trên bên trái -->
+
+<div style="
+    position: fixed;
+    top: 15px;
+    left: 15px;
+">
+
+    <a href="baitap.html" style="
+        background-color:#0056b3;
+        color:white;
+        padding:10px 18px;
+        text-decoration:none;
+        border-radius:8px;
+        font-size:16px;
+        font-weight:bold;
+        box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    ">
+        ⬅ Trang chủ
+    </a>
+
+</div>
+</body>
+</html>

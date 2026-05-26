@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Liên hệ | Nguyễn Trọng Văn</title>
+    <link rel="shortcut icon"
+        href="nv2.png"
+        type="image/png">
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        :root{
+
+            --bg:#081b29;
+            --bg2:#10263b;
+
+            --primary:#00c6ff;
+            --secondary:#0072ff;
+
+            --text:#d1d5db;
+
+            --glass:rgba(255,255,255,0.05);
+
+            --border:rgba(255,255,255,0.08);
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            font-family:'Poppins',sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--bg),
+                    #07111d,
+                    var(--bg2)
+                );
+
+            color:white;
+
+            overflow-x:hidden;
+        }
+
+        /* ===== BACKGROUND ===== */
+
+        body::before{
+
+            content:"";
+
+            position:fixed;
+
+            width:500px;
+            height:500px;
+
+            background:#00c6ff;
+
+            filter:blur(180px);
+
+            top:-220px;
+            left:-180px;
+
+            opacity:0.15;
+
+            z-index:-1;
+
+            animation:float1 8s ease infinite;
+        }
+
+        body::after{
+
+            content:"";
+
+            position:fixed;
+
+            width:450px;
+            height:450px;
+
+            background:#7c4dff;
+
+            filter:blur(180px);
+
+            bottom:-220px;
+            right:-180px;
+
+            opacity:0.15;
+
+            z-index:-1;
+
+            animation:float2 10s ease infinite;
+        }
+
+        /* ===== SCROLLBAR ===== */
+
+        ::-webkit-scrollbar{
+            width:8px;
+        }
+
+        ::-webkit-scrollbar-thumb{
+
+            background:
+                linear-gradient(
+                    #00c6ff,
+                    #0072ff
+                );
+
+            border-radius:20px;
+        }
+
+        /* ===== MOBILE BUTTON ===== */
+
+        .menu-toggle{
+
+            display:none;
+
+            position:fixed;
+
+            top:20px;
+            left:20px;
+
+            width:52px;
+            height:52px;
+
+            border:none;
+
+            border-radius:16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color:white;
+
+            font-size:22px;
+
+            z-index:1200;
+
+            cursor:pointer;
+
+            box-shadow:
+                0 0 20px rgba(0,198,255,0.4);
+        }
+
+        /* ===== SIDEBAR ===== */
+
+        .sidebar{
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:290px;
+            height:100vh;
+
+            padding:28px 18px;
+
+            background:
+                rgba(5,18,30,0.95);
+
+            backdrop-filter:blur(16px);
+
+            border-right:
+                1px solid var(--border);
+
+            overflow-y:auto;
+
+            z-index:1000;
+
+            transition:0.4s;
+        }
+
+        /* ===== LOGO + KIỂU CHỮ ===== */
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:45px;
+}
+
+/* KHUNG LOGO */
+
+.logo-frame{
+
+    width:135px;
+    height:175px;
+
+    margin:auto;
+
+    padding:5px;
+
+    border-radius:42px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #00d9ff,
+            #0066ff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,198,255,0.7),
+        0 0 50px rgba(0,102,255,0.35);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.5s;
+}
+
+/* HIỆU ỨNG PHÁT SÁNG */
+
+.logo-frame::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-4px;
+
+    border-radius:45px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,217,255,0.55),
+            rgba(0,102,255,0.2)
+        );
+
+    filter:blur(15px);
+
+    z-index:-1;
+}
+
+/* HOVER */
+
+.logo-frame:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.04);
+
+    box-shadow:
+        0 0 35px rgba(0,198,255,0.9),
+        0 0 60px rgba(0,102,255,0.45);
+}
+
+/* ẢNH */
+
+.logo-frame img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:38px;
+
+    display:block;
+}
+
+/* KIỂU CHỮ */
+
+.logo h2{
+
+    margin-top:20px;
+
+    font-size:21px;
+
+    line-height:1.05;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    text-transform:capitalize;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00d9ff,
+            #4da6ff
+        );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 15px rgba(0,198,255,0.45);
+
+    transition:0.4s;
+}
+
+/* HOVER CHỮ */
+
+.logo:hover h2{
+
+    letter-spacing:2px;
+
+    transform:scale(1.03);
+}
+
+        /* ===== MENU ===== */
+
+        .menu{
+            list-style:none;
+        }
+
+        .menu li{
+            margin-bottom:15px;
+        }
+
+        .menu li a{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:14px;
+
+            padding:16px 18px;
+
+            border-radius:18px;
+
+            text-decoration:none;
+
+            color:white;
+
+            font-size:16px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            transition:0.4s;
+        }
+
+        .menu li a:hover,
+        .menu li.active a{
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            transform:translateX(6px);
+
+            box-shadow:
+                0 0 20px rgba(0,198,255,0.35);
+        }
+
+        /* ===== MAIN ===== */
+
+        .main-content{
+
+            margin-left:310px;
+
+            padding:40px;
+        }
+
+        /* ===== BOX ===== */
+
+        .box{
+
+            background:
+                var(--glass);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:32px;
+
+            backdrop-filter:blur(14px);
+
+            padding:50px;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.25);
+
+            animation:fadeIn 1s ease;
+        }
+
+        /* ===== TITLE ===== */
+
+        .title{
+
+            text-align:center;
+
+            margin-bottom:35px;
+        }
+
+        .title h1{
+
+            font-size:55px;
+
+            font-weight:800;
+
+            margin-bottom:18px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00c6ff,
+                    #7c4dff
+                );
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .title p{
+
+            color:var(--text);
+
+            line-height:1.9;
+
+            font-size:16px;
+
+            max-width:760px;
+
+            margin:auto;
+        }
+
+        /* ===== CONTACT ===== */
+
+        .contact-wrapper{
+
+            display:grid;
+
+            grid-template-columns:
+                1.2fr 0.8fr;
+
+            gap:30px;
+        }
+
+        /* ===== FORM ===== */
+
+        .form-box{
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:25px;
+
+            padding:35px;
+        }
+
+        .form-group{
+            margin-bottom:22px;
+        }
+
+        label{
+
+            margin-bottom:10px;
+
+            display:block;
+
+            color:#f1f5f9;
+
+            font-weight:500;
+        }
+
+        .form-control{
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            color:white;
+
+            border-radius:15px;
+
+            height:54px;
+
+            padding:12px 15px;
+
+            transition:0.4s;
+        }
+
+        textarea.form-control{
+
+            height:160px;
+
+            resize:none;
+        }
+
+        .form-control:focus{
+
+            border-color:var(--primary);
+
+            box-shadow:
+                0 0 18px rgba(0,198,255,0.3);
+
+            background:
+                rgba(255,255,255,0.08);
+
+            color:white;
+        }
+
+        ::placeholder{
+            color:#cbd5e1 !important;
+        }
+
+        /* ===== BUTTON ===== */
+
+        .btn-send{
+
+            width:100%;
+
+            border:none;
+
+            padding:15px;
+
+            border-radius:40px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color:white;
+
+            font-size:17px;
+
+            font-weight:600;
+
+            transition:0.4s;
+        }
+
+        .btn-send:hover{
+
+            transform:translateY(-4px);
+
+            box-shadow:
+                0 0 20px rgba(0,198,255,0.4);
+        }
+
+        /* ===== INFO ===== */
+
+        .contact-info{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:20px;
+        }
+
+        .info-card{
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:24px;
+
+            padding:28px;
+
+            transition:0.4s;
+        }
+
+        .info-card:hover{
+
+            transform:
+                translateY(-6px);
+
+            box-shadow:
+                0 0 25px rgba(0,198,255,0.18);
+        }
+
+        .info-icon{
+
+            width:65px;
+            height:65px;
+
+            display:flex;
+
+            align-items:center;
+            justify-content:center;
+
+            border-radius:18px;
+
+            margin-bottom:18px;
+
+            font-size:28px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+        }
+
+        .info-card h3{
+
+            color:var(--primary);
+
+            margin-bottom:10px;
+
+            font-size:23px;
+        }
+
+        .info-card p{
+
+            color:var(--text);
+
+            line-height:1.8;
+        }
+
+        /* ===== SOCIAL ===== */
+
+        .social-box{
+
+            margin-top:45px;
+
+            text-align:center;
+        }
+
+        .social-box h3{
+
+            color:var(--primary);
+
+            margin-bottom:25px;
+        }
+
+        .social-links{
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:18px;
+
+            flex-wrap:wrap;
+        }
+
+        .social-links a{
+
+            width:60px;
+            height:60px;
+
+            display:flex;
+
+            align-items:center;
+            justify-content:center;
+
+            border-radius:18px;
+
+            text-decoration:none;
+
+            color:white;
+
+            font-size:24px;
+
+            background:
+                rgba(255,255,255,0.05);
+
+            border:
+                1px solid var(--border);
+
+            transition:0.4s;
+        }
+
+        .social-links a:hover{
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            transform:
+                translateY(-6px)
+                scale(1.08);
+
+            box-shadow:
+                0 0 20px rgba(0,198,255,0.35);
+        }
+
+        /* ===== MAP ===== */
+
+        .map-box{
+
+            margin-top:40px;
+
+            overflow:hidden;
+
+            border-radius:25px;
+
+            border:
+                1px solid var(--border);
+        }
+
+        .map-box iframe{
+
+            width:100%;
+            height:320px;
+
+            border:none;
+
+            filter:grayscale(20%) invert(92%);
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer{
+
+            margin-top:35px;
+
+            text-align:center;
+
+            padding:25px;
+
+            border-radius:20px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            color:var(--text);
+        }
+
+        /* ===== ANIMATION ===== */
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes float1{
+
+            0%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(40px);
+            }
+
+            100%{
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes float2{
+
+            0%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(-40px);
+            }
+
+            100%{
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes gradientMove{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        @keyframes textGlow{
+
+            0%{
+                background-position:0% center;
+            }
+
+            100%{
+                background-position:200% center;
+            }
+        }
+
+        /* ===== MOBILE ===== */
+
+        @media(max-width:991px){
+
+            .contact-wrapper{
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media(max-width:768px){
+
+            .menu-toggle{
+                display:block;
+            }
+
+            .sidebar{
+                left:-320px;
+            }
+
+            .sidebar.show{
+                left:0;
+            }
+
+            .main-content{
+
+                margin-left:0;
+
+                padding:95px 18px 25px;
+            }
+
+            .box{
+                padding:30px 22px;
+            }
+
+            .title h1{
+                font-size:38px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MOBILE BUTTON -->
+
+    <button class="menu-toggle"
+        onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar"
+        id="sidebar">
+
+    <div class="logo">
+
+    <div class="logo-frame">
+
+        <img src="https://drive.google.com/thumbnail?id=1FQvGXz-8kCm1J3DzemUMc0SjhGDi5caE&sz=w1000">
+    </div>
+            <h2>
+                Nguyễn Trọng Văn
+            </h2>
+
+           
+            
+            
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="index.html">🏠 Giới thiệu</a>
+            </li>
+            <li>
+                <a href="baitap.html">
+                    💻 Bài Tập
+                </a>
+            </li>
+            <li>
+                <a href="trainghiem.html">🎮 Trải nghiệm</a>
+            </li>
+
+            
+
+             <li>
+                <a href="kinhnghiem.html">
+                    💼  Kinh nghiệm
+                </a>
+            </li>
+
+            <li>
+                <a href="kynang.html">🚀 Kỹ năng</a>
+            </li>
+
+            <li>
+                <a href="sothich.html">❤️ Sở thích</a>
+            </li>
+
+            <li>
+                <a href="nghenhac.html">🎧 Nghe nhạc</a>
+            </li>
+
+            <li>
+                <a href="hoatdong.html">🎵 Hoạt động</a>
+            </li>
+
+            <li class="active">
+                <a href="lienhe.html">📞 Liên hệ</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <div class="box">
+
+            <div class="title">
+
+                <h1>
+                    📞 Liên hệ với tôi
+                </h1>
+
+                <p>
+                    Nếu bạn muốn hợp tác, trao đổi học tập
+                    hoặc phát triển dự án website hiện đại,
+                    hãy liên hệ với tôi qua form bên dưới.
+                </p>
+
+            </div>
+
+            <!-- CONTACT -->
+
+            <div class="contact-wrapper">
+
+                <!-- FORM -->
+
+                <div class="form-box">
+
+                    <form id="contactForm">
+
+                        <div class="form-group">
+
+                            <label>Họ và tên</label>
+
+                            <input type="text"
+                                class="form-control"
+                                placeholder="Nhập họ tên..."
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Email</label>
+
+                            <input type="email"
+                                class="form-control"
+                                placeholder="Nhập email..."
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Chủ đề</label>
+
+                            <input type="text"
+                                class="form-control"
+                                placeholder="Nhập chủ đề...">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Nội dung</label>
+
+                            <textarea class="form-control"
+                                placeholder="Nhập nội dung liên hệ..."
+                                required></textarea>
+
+                        </div>
+
+                        <button type="submit"
+                            class="btn-send">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Gửi liên hệ
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- INFO -->
+
+                <div class="contact-info">
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+
+                        <h3>Email</h3>
+
+                        <p>
+                            nguyenvan181105@gmail.com
+                        </p>
+
+                    </div>
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <h3>Điện thoại</h3>
+
+                        <p>
+                            0388 830 ***
+                        </p>
+
+                    </div>
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <h3>Địa chỉ</h3>
+
+                        <p>
+                            Vĩnh Long, Việt Nam
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SOCIAL -->
+
+            <div class="social-box">
+
+                <h3>
+                    🌐 Kết nối mạng xã hội
+                </h3>
+
+                <div class="social-links">
+
+                    <a href="#">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MAP -->
+
+            <div class="map-box">
+
+                <iframe
+                    src="https://maps.google.com/maps?q=vinh%20long&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 - Portfolio Nguyễn Trọng Văn |
+            Designed with ❤️
+
+        </footer>
+
+    </main>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function toggleMenu(){
+
+            document
+                .getElementById("sidebar")
+                .classList
+                .toggle("show");
+        }
+
+        /* FORM */
+
+        document
+            .getElementById("contactForm")
+            .addEventListener("submit", function(e){
+
+                e.preventDefault();
+
+                alert("🎉 Gửi liên hệ thành công!");
+
+                this.reset();
+            });
+
+    </script>
+
+</body>
+
+</html>
